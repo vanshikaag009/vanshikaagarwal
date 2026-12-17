@@ -1,0 +1,71 @@
+:root{--canvas:#e9ebf0;--board:#fff;--ink:#17181c;--select:#2457ff;--pink:#ff9ecb}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--canvas);color:var(--ink);font:400 1.05rem/1.65 "Instrument Sans",sans-serif;overflow-x:hidden}
+img{display:block;max-width:100%}
+h1,h2,h3,.tagline{font-family:"Bricolage Grotesque",sans-serif;line-height:1.05}
+h2{font-size:clamp(2.5rem,6vw,4.5rem);margin-bottom:1.5rem}
+h3{font-size:clamp(1.8rem,3.5vw,2.8rem);margin-bottom:1rem}
+a{color:inherit}
+a:focus-visible{outline:3px solid var(--select);outline-offset:4px}
+
+nav{position:sticky;top:12px;z-index:5;width:max-content;max-width:94%;margin:12px auto 0;display:flex;gap:4px;padding:6px;background:var(--ink);border-radius:12px}
+nav a{color:#fff;text-decoration:none;padding:6px 16px;border-radius:8px;transition:background .2s}
+nav a:hover{background:var(--select)}
+
+header{min-height:85vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:2rem}
+.artboard{position:relative;font-size:clamp(2.6rem,9vw,8rem);font-weight:800;padding:.2em .3em;margin:1rem 0 2rem;border:2px solid var(--select);background:var(--board);animation:draw 1s ease-out both}
+.artboard i{position:absolute;width:12px;height:12px;background:#fff;border:2px solid var(--select);transition:transform .25s}
+.artboard i:nth-of-type(1){top:-7px;left:-7px}
+.artboard i:nth-of-type(2){top:-7px;right:-7px}
+.artboard i:nth-of-type(3){bottom:-7px;left:-7px}
+.artboard i:nth-of-type(4){bottom:-7px;right:-7px}
+.artboard:hover i{transform:scale(1.6) rotate(45deg)}
+@keyframes draw{from{clip-path:inset(-10px 100% -10px -10px)}to{clip-path:inset(-10px)}}
+.tagline{font-size:clamp(1.4rem,3vw,2.2rem)}
+
+section{max-width:1100px;margin:0 auto;padding:6rem 1.5rem}
+.about{display:grid;grid-template-columns:1.4fr 1fr;gap:4rem}
+.lead{font-size:1.5rem;line-height:1.45;margin-bottom:1.5rem}
+.layers{list-style-position:inside;background:var(--board);border-radius:12px;padding:8px}
+.layers li{padding:10px 14px;border-radius:8px;transition:background .2s,color .2s,padding .2s}
+.layers li:hover{background:var(--select);color:#fff;padding-left:26px}
+
+.photos{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;max-width:1200px;margin:auto;padding:2rem 1.5rem}
+.photos img{width:100%;aspect-ratio:3/4;object-fit:cover;border:8px solid #fff;box-shadow:0 12px 24px #0002;transform:rotate(-4deg);transition:transform .35s}
+.photos img:nth-child(even){transform:rotate(3deg) translateY(24px)}
+.photos img:hover{transform:rotate(0) scale(1.08);position:relative;z-index:2}
+
+.project{display:grid;grid-template-columns:1.6fr 1fr;gap:3rem;align-items:center;margin-bottom:6rem}
+.project.flip>:first-child{order:2}
+figure{overflow:hidden;background:var(--board);border:2px solid transparent;transition:border-color .25s}
+figure img{width:100%;transition:transform .6s}
+figure:hover{border-color:var(--select)}
+figure:hover img{transform:scale(1.06)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:1rem;align-items:start}
+
+footer{background:var(--select);color:#fff;text-align:center;padding:7rem 1.5rem}
+footer a{display:inline-block;background:var(--pink);color:var(--ink);font-weight:600;text-decoration:none;padding:14px 28px;border-radius:40px;transition:transform .2s}
+footer a:hover{transform:translateY(-4px) rotate(-2deg)}
+
+@supports (animation-timeline:view()){
+  .project{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 50%}
+}
+@keyframes rise{from{opacity:0;translate:0 60px}to{opacity:1;translate:0 0}}
+
+@media(max-width:760px){
+  .about,.project{grid-template-columns:1fr;gap:2rem}
+  .project.flip>:first-child{order:0}
+  .photos{grid-template-columns:1fr 1fr;row-gap:2.5rem}
+  nav a{padding:6px 10px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* photos and flower */
+.photos{grid-template-columns:1fr 1fr;gap:2rem;max-width:900px}
+.photos img{aspect-ratio:4/3}
+.flower{width:240px;margin:-3rem auto 0}
+@media(max-width:600px){.photos{grid-template-columns:1fr}}
+footer{background:var(--ink)}
+.flower{width:340px}
+#work .project:first-of-type{grid-template-columns:1fr;gap:1.5rem}
